@@ -1,0 +1,284 @@
+/* style.css */
+body {
+  font-family: 'QuickSand', 'Poppins', Arial, sans-serif;
+  background: #fafbfc;
+  color: #22223b;
+  font-size: 16px;
+  margin: 0; /* Reset default margin */
+}
+
+/* Variables for consistency */
+:root {
+  --sidebar-bg: #181818;
+  --sidebar-link-color: #bfc7d1;
+  --sidebar-link-hover-bg: linear-gradient(90deg, #9A66ff 0%, #4311a5 100%);
+  --sidebar-link-active-color: #fff;
+  --main-bg: #fff;
+  --card-bg: #fff; /* Updated to match new index.php background in main-content */
+  --card-border: 1px solid rgba(0,0,0,0.05); /* Lighter border for light card */
+  --card-shadow: 0 2px 16px 0 rgba(0,0,0,0.08); /* Lighter shadow */
+  --vh-primary: #6532C9; /* Primary color from your theme */
+  --vh-secondary: #4311A5; /* Secondary color from your theme */
+  --text-color: #22223b;
+  --modal-bg: #0f1220; /* Keep modal dark for contrast, or adjust to light */
+  --modal-text-color: #e6eefc;
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+  color: #fff;
+  min-height: 100vh;
+  border: none;
+  width: 220px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1040;
+  transition: left 0.3s;
+  overflow-y: auto;
+  padding: 1.5rem 0.3rem 1.5rem 0.3rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.sidebar::-webkit-scrollbar { display: none; }
+
+.sidebar a, .sidebar button {
+  color: var(--sidebar-link-color);
+  background: none;
+  border: none;
+  font-size: 1rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.1rem;
+  transition: background 0.2s, color 0.2s;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 500;
+  text-decoration: none; /* Ensure links don't have underlines */
+}
+.sidebar a.active,
+.sidebar a:hover {
+  background: var(--sidebar-link-hover-bg);
+  color: var(--sidebar-link-active-color);
+}
+.sidebar hr { border-top: 1px solid #232a43; margin: 0.7rem 0; }
+.sidebar .nav-link ion-icon { font-size: 1.2rem; margin-right: 0.3rem; }
+
+.main-content {
+  margin-left: 220px;
+  padding: 2.5rem;
+  background: var(--main-bg);
+  min-height: 100vh;
+  color: var(--text-color);
+}
+.vih-logout-btn{
+  background-color: var(--vh-primary);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-family:'Poppins',sans-serif;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .3s ease, transform .2s ease;
+}
+.vih-logout-btn:hover{
+  background-color: var(--vh-secondary);
+  transform: scale(1.05);
+}
+.container {
+  padding: 32px 32px 32px 0;
+  display: grid;
+  gap: 32px;
+  /* min-height: calc(100vh - 64px); removed because main-content already defines min-height */
+}
+.card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 32px 28px;
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 0;
+}
+
+.input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f0f0f5; /* Lighter background for inputs in light theme */
+  border: 1px solid #dcdcdc; /* Lighter border */
+  color: var(--text-color);
+  margin-bottom: 10px; /* Add some spacing below inputs */
+}
+.input:focus, select:focus, textarea:focus {
+  border-color: var(--vh-primary);
+  box-shadow: 0 0 0 0.25rem rgba(101, 50, 201, 0.25); /* Bootstrap-like focus effect */
+  outline: none;
+}
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.btn {
+  background: var(--vh-primary);
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background .3s ease, transform .2s ease;
+}
+.btn:hover {
+  background: var(--vh-secondary);
+  transform: scale(1.02);
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--vh-primary); /* Use primary color for ghost border */
+  color: var(--vh-primary);
+}
+.btn.ghost:hover {
+  background: rgba(101, 50, 201, 0.1); /* Light hover for ghost */
+  color: var(--vh-secondary);
+  border-color: var(--vh-secondary);
+}
+
+.card h4, .card h5, .card h6 {
+  color: var(--vh-secondary);
+  font-weight: 700;
+}
+.table {
+  font-size: 0.98rem;
+  color: var(--text-color);
+  background: var(--card-bg); /* Use card-bg for table background */
+  border-radius: 8px; /* Slightly rounded table */
+  overflow: hidden; /* Ensures borders are contained */
+}
+.table th {
+  color: var(--vh-primary);
+  font-weight: 600;
+  border: none;
+  background: #f3f0ff; /* Light purple for table header */
+  padding: 12px 18px;
+}
+.table td {
+  border-top: 1px solid #eee; /* Light border between rows */
+  background: var(--card-bg);
+  padding: 12px 18px;
+}
+.table tr:last-child td {
+  border-bottom: none; /* No bottom border for last row */
+}
+.table-hover tbody tr:hover {
+  background-color: #f8f5ff; /* Lighter hover for rows */
+}
+
+/* Badges for status/priority */
+.badge-ok{background:#22c55e;color:white;padding:4px 8px;border-radius:6px;font-size:0.85em;font-weight:600;}
+.badge-warn{background:#f59e0b;color:white;padding:4px 8px;border-radius:6px;font-size:0.85em;font-weight:600;}
+.badge-bad{background:#ef4444;color:white;padding:4px 8px;border-radius:6px;font-size:0.85em;font-weight:600;}
+.tag-high { background-color: #ef4444; color: white; padding: 4px 8px; border-radius: 4px; font-weight: 500; }
+.tag-medium { background-color: #f59e0b; color: white; padding: 4px 8px; border-radius: 4px; font-weight: 500; }
+.tag-low { background-color: #22c55e; color: white; padding: 4px 8px; border-radius: 4px; font-weight: 500; }
+
+
+/* Alerts */
+.alert {
+  padding: 12px 18px;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+.alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+}
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+
+/* Modal specific styles (adjust colors if you changed modal-bg) */
+#modalBackdrop {
+  display: flex; /* Changed from none for initial state to flex for centering */
+}
+#modal {
+  background: var(--modal-bg);
+  border-radius: 10px;
+  padding: 20px; /* Increased padding */
+  width: 640px;
+  max-width: 96%;
+  color: var(--modal-text-color);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+#modalTitle {
+  font-weight: 700;
+  font-size: 1.5rem; /* Larger title */
+  margin-bottom: 15px;
+  color: var(--vh-primary); /* Primary color for modal title */
+}
+#modalBody label {
+  color: var(--modal-text-color); /* Labels inside modal */
+}
+#modalBody .input, #modalBody select, #modalBody textarea {
+  background: rgba(255, 255, 255, 0.311); /* Lighter inputs in dark modal */
+  border-color: rgba(255,255,255,0.2);
+}
+#modalBody .input::placeholder, #modalBody textarea::placeholder {
+  color: rgba(39, 38, 38, 0.5);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .sidebar { left: -220px; width: 180px; }
+  .sidebar.show { left: 0; }
+  .main-content { margin-left: 0; padding: 1rem; }
+  .sidebar-toggle-btn { display: block; } /* Show toggle button */
+}
+@media (max-width: 700px) {
+  .sidebar { width: 100vw; left: -100vw; }
+  .sidebar.show { left: 0; }
+  .main-content { padding: 0.5rem; }
+  .card { padding: 1.5rem 1rem; }
+  .d-flex.flex-wrap.gap-3 { flex-direction: column; align-items: stretch; }
+  .d-flex.flex-wrap.gap-3 > div { min-width: unset; width: 100%; }
+}
+@media (min-width: 1400px) {
+  .sidebar { width: 260px; padding: 2rem 1rem; }
+  .main-content { margin-left: 260px; padding: 2.5rem; }
+}
+
+/* Optional: Add a button to toggle the sidebar on small screens */
+.sidebar-toggle-btn {
+  display: none; /* Hidden by default on larger screens */
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1050;
+  background: var(--vh-primary);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
